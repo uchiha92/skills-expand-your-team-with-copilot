@@ -571,6 +571,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    activityCard.appendChild(createShareButtons(name, formattedSchedule));
+
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
     deleteButtons.forEach((button) => {
@@ -860,6 +862,15 @@ document.addEventListener("DOMContentLoaded", () => {
     setDayFilter,
     setTimeRangeFilter,
   };
+
+  // If someone opened a shared link, search for that activity
+  const sharedActivity = new URLSearchParams(window.location.search).get(
+    "activity"
+  );
+  if (sharedActivity) {
+    searchInput.value = sharedActivity;
+    searchQuery = sharedActivity;
+  }
 
   // Initialize app
   checkAuthentication();
