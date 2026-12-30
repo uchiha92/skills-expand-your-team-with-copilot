@@ -1,0 +1,31 @@
+/* Social sharing buttons on activity cards */
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+
+.share-title {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.share-button {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: var(--text-primary);
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.share-button:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-text);
+}
