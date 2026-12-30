@@ -1,0 +1,48 @@
+/* Theme toggle button in the header */
+#theme-toggle {
+  margin-right: 8px;
+  padding: 4px 10px;
+}
+
+/* Dark mode colors (replace the light colors defined in styles.css) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #e4e4e4;
+  --text-secondary: #b0b0b0;
+  --border: #3a3a3a;
+  --border-light: #2c2c2c;
+  --border-focus: #555555;
+}
+
+/* The dark blue used for headings is hard to read on a dark background */
+[data-theme="dark"] section h3,
+[data-theme="dark"] .activity-card h4,
+[data-theme="dark"] .participants-list h5,
+[data-theme="dark"] #login-modal .modal-content h3,
+[data-theme="dark"] .share-title {
+  color: #9fa8da;
+}
+
+/* Text boxes don't pick up the theme colors on their own */
+[data-theme="dark"] input {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+[data-theme="dark"] .search-box input {
+  border-right: none;
+}
+
+/* On phones, give the top right buttons their own row so they don't cover the title */
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    order: -1;
+    align-self: flex-end;
+    margin: 0 12px 8px;
+  }
+}
